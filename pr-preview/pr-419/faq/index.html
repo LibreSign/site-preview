@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
+        <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LibreSign FAQ - Digital Signature Questions Answered</title>
@@ -48,7 +48,7 @@
     <link rel="apple-touch-icon" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/favicon.png">
 
     <!-- ===== All CSS files ===== -->
-        <link rel="stylesheet" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/ud-styles-CJ5TipCE.css">
+        <link rel="stylesheet" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/ud-styles-UxhqtrtX.css">
     
     <!-- ====== All Javascript Files ====== -->
     <script>
@@ -68,7 +68,8 @@
       window.baseUrl = "https://LibreSign.github.io/site-preview/pr-preview/pr-419/";
     </script>
 
-    <script type="module" src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/main-5oD38LOi.js"></script>
+    <script type="module" src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/main-OamVToNl.js"></script>
+    <script type="module" src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/header-fragment-CHEuQro2.js"></script>
     
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -181,7 +182,7 @@
             "name": "Is LibreSign free?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. LibreSign is free and open source software. What you pay for, if needed, is support, managed hosting, and other enterprise services provided by LibreCode."
+                "text": "Yes. LibreSign is free and open source software, with no license fees. \"Free\" means both no cost and freedom: the source code is available on \u003Ca href=\"https://github.com/LibreSign/libresign\"\u003EGitHub\u003C/a\u003E, and anyone can inspect and modify it. LibreCode only charges for optional services, such as managed hosting and professional support."
             }
         },
         {
@@ -237,7 +238,7 @@
             "name": "Which signature standards are supported?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "LibreSign supports SES, AES, and QES workflows. For QES, a qualified digital certificate in PFX format is required."
+                "text": "LibreSign supports workflows for simple, advanced, and qualified electronic signatures, depending on the identity and trust-service configuration. Under eIDAS, a qualified electronic signature requires a qualified certificate and a qualified signature creation device (QSCD); a PFX file alone does not establish QES status."
             }
         },
         {
@@ -341,7 +342,7 @@
             "name": "Do I need a digital certificate to sign documents?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. LibreSign creates a digital certificate for each user who does not have a personal digital certificate."
+                "text": "No. Depending on the signing mode and configuration, users can sign electronically without supplying a personal digital certificate. Where internal certificate issuance is enabled, LibreSign can generate a certificate for the signer."
             }
         },
         {
@@ -365,7 +366,7 @@
             "name": "What is the difference between digital and electronic signatures?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "A digital signature uses a digital certificate, which provides greater security and legal validity. Electronic signatures, on the other hand, are made in other ways, such as by e-mail or cell phone, and also have legal validity, depending on the context."
+                "text": "A digital signature is a cryptographic form of electronic signature that uses cryptographic keys to detect changes to signed data and may rely on a certificate to bind a key to an identity. Other electronic signatures may use different evidence of identity and intent. Their legal effects depend on applicable law and the complete signing process."
             }
         },
         {
@@ -525,6 +526,16 @@
                   All Features →
                 </a>
               </li>
+              <li>
+                <a class="dropdown-item ud-nav-submenu-link" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/posts/libresign-api-guide">
+                  API Integration Guide
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item ud-nav-submenu-link" href="https://docs.libresign.coop/" target="_blank" rel="noopener noreferrer">
+                  Official Documentation
+                </a>
+              </li>
             </ul>
           </li>
           <li class="nav-item">
@@ -589,7 +600,7 @@
               <a class="ud-nav-submenu-link ud-submenu-link"
                  href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/nb-NO/faq"
                  lang="nb-NO"
-                 aria-label="Switch to Norwegian Bokmål (Norway)">
+                 aria-label="Switch to norsk bokmål (Norge)">
                 <img src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/icon/languages/nb-NO.svg" alt="" aria-hidden="true">
                 <span>nb-NO</span>
               </a>
@@ -697,7 +708,7 @@
                 </button>
                 <div id="faq-item-0" class="accordion-collapse collapse">
                   <div class="ud-faq-body">
-                    Yes. LibreSign is free and open source software. What you pay for, if needed, is support, managed hosting, and other enterprise services provided by LibreCode.
+                    Yes. LibreSign is free and open source software, with no license fees. &quot;Free&quot; means both no cost and freedom: the source code is available on <a href="https://github.com/LibreSign/libresign">GitHub</a>, and anyone can inspect and modify it. LibreCode only charges for optional services, such as managed hosting and professional support.
                   </div>
                 </div>
               </div>
@@ -865,7 +876,7 @@
                 </button>
                 <div id="faq-item-7" class="accordion-collapse collapse">
                   <div class="ud-faq-body">
-                    LibreSign supports SES, AES, and QES workflows. For QES, a qualified digital certificate in PFX format is required.
+                    LibreSign supports workflows for simple, advanced, and qualified electronic signatures, depending on the identity and trust-service configuration. Under eIDAS, a qualified electronic signature requires a qualified certificate and a qualified signature creation device (QSCD); a PFX file alone does not establish QES status.
                   </div>
                 </div>
               </div>
@@ -1177,7 +1188,7 @@
                 </button>
                 <div id="faq-item-20" class="accordion-collapse collapse">
                   <div class="ud-faq-body">
-                    No. LibreSign creates a digital certificate for each user who does not have a personal digital certificate.
+                    No. Depending on the signing mode and configuration, users can sign electronically without supplying a personal digital certificate. Where internal certificate issuance is enabled, LibreSign can generate a certificate for the signer.
                   </div>
                 </div>
               </div>
@@ -1249,7 +1260,7 @@
                 </button>
                 <div id="faq-item-23" class="accordion-collapse collapse">
                   <div class="ud-faq-body">
-                    A digital signature uses a digital certificate, which provides greater security and legal validity. Electronic signatures, on the other hand, are made in other ways, such as by e-mail or cell phone, and also have legal validity, depending on the context.
+                    A digital signature is a cryptographic form of electronic signature that uses cryptographic keys to detect changes to signed data and may rely on a certificate to bind a key to an identity. Other electronic signatures may use different evidence of identity and intent. Their legal effects depend on applicable law and the complete signing process.
                   </div>
                 </div>
               </div>
@@ -1426,6 +1437,11 @@
               </div>
 
       <div class="text-center mt-5 pt-2">
+        <p class="mb-3">For installation, access permissions, external signing invitations, and API integration details, consult the technical guides for your installed LibreSign version.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-3 mb-4">
+          <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/posts/libresign-api-guide" class="btn ud-btn-solid-brand">API Integration Guide</a>
+          <a href="https://docs.libresign.coop/" class="btn ud-btn-outline-brand" target="_blank" rel="noopener noreferrer">Official Documentation</a>
+        </div>
         <p class="mb-4">Still have questions? Our team is ready to help.</p>
         <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/contact-us" class="btn ud-btn-solid-brand">
           Talk to Our Specialists
@@ -1569,13 +1585,13 @@
                                     <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/success-stories">Success Stories</a>
                                 </li>
                                 <li>
-                                    <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team">Team</a>
-                                </li>
-                                <li>
                                     <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/cooperatives">Cooperatives</a>
                                 </li>
                                 <li>
                                     <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/privacy-policy">Privacy Policy</a>
+                                </li>
+                                <li>
+                                    <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/brand">Brand and pronunciation</a>
                                 </li>
                             </ul>
                         </nav>
@@ -1620,7 +1636,7 @@
          data-contact-url="https://contato.librecode.coop/"
          aria-label="Contact sales team for a quote">
         <div class="bubble bubble-text">
-            <p>How about an exclusive quote to sign up for LibreSign?</p>
+            <p>Need help deploying LibreSign? Ask for a quote for optional professional services.</p>
         </div>
         <div class="image-wrapper">
             <div class="image">

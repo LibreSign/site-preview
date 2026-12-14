@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
+        <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact LibreSign - Talk to Our Digital Signature Team</title>
@@ -48,7 +48,7 @@
     <link rel="apple-touch-icon" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/favicon.png">
 
     <!-- ===== All CSS files ===== -->
-        <link rel="stylesheet" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/ud-styles-CJ5TipCE.css">
+        <link rel="stylesheet" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/ud-styles-UxhqtrtX.css">
     
     <!-- ====== All Javascript Files ====== -->
     <script>
@@ -68,7 +68,8 @@
       window.baseUrl = "https://LibreSign.github.io/site-preview/pr-preview/pr-419/";
     </script>
 
-    <script type="module" src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/main-5oD38LOi.js"></script>
+    <script type="module" src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/main-OamVToNl.js"></script>
+    <script type="module" src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/header-fragment-CHEuQro2.js"></script>
     
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -269,6 +270,16 @@
                   All Features →
                 </a>
               </li>
+              <li>
+                <a class="dropdown-item ud-nav-submenu-link" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/posts/libresign-api-guide">
+                  API Integration Guide
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item ud-nav-submenu-link" href="https://docs.libresign.coop/" target="_blank" rel="noopener noreferrer">
+                  Official Documentation
+                </a>
+              </li>
             </ul>
           </li>
           <li class="nav-item">
@@ -333,7 +344,7 @@
               <a class="ud-nav-submenu-link ud-submenu-link"
                  href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/nb-NO/contact-us"
                  lang="nb-NO"
-                 aria-label="Switch to Norwegian Bokmål (Norway)">
+                 aria-label="Switch to norsk bokmål (Norge)">
                 <img src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/icon/languages/nb-NO.svg" alt="" aria-hidden="true">
                 <span>nb-NO</span>
               </a>
@@ -504,12 +515,12 @@
                 required>
             </div>
             <div class="ud-form-group">
-              <img alt="Image with captcha text"
+              <img alt="CAPTCHA image containing a verification code"
                 class="me-3 mb-3"
                 id="captcha"
                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               >
-              <button id="btnReload" type="button" aria-label="Button to reload characters captcha">
+              <button id="btnReload" type="button" aria-label="Generate a new CAPTCHA code">
                 <img src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/icon/reload.svg" alt="" aria-hidden="true" width="30" height="30">
               </button>
               <script>
@@ -566,11 +577,12 @@
 
                     if (this.readyState == 4) {
                       if (this.status == 200) {
-                        window.top.location.href = 'thank-you-contact'
+                        window.top.location.href = 'https://LibreSign.github.io/site-preview/pr-preview/pr-419/thank-you-contact'
                       } else {
                         let message = document.getElementById('message')
                         message.textContent = 'Invalid Captcha'
                         message.style.display = 'block'
+                        loadImage(new Date().getTime())
                       }
                     }
                   };
@@ -579,7 +591,7 @@
                 });
               </script>
 
-              <button id="audioIcon" type="button" aria-label="Button to play characters captcha">
+              <button id="audioIcon" type="button" aria-label="Play CAPTCHA code as audio">
                 <img src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/icon/volume-high.svg" alt="" aria-hidden="true" width="30" height="30">
               </button>
 
@@ -747,13 +759,13 @@
                                     <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/success-stories">Success Stories</a>
                                 </li>
                                 <li>
-                                    <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team">Team</a>
-                                </li>
-                                <li>
                                     <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/cooperatives">Cooperatives</a>
                                 </li>
                                 <li>
                                     <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/privacy-policy">Privacy Policy</a>
+                                </li>
+                                <li>
+                                    <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/brand">Brand and pronunciation</a>
                                 </li>
                             </ul>
                         </nav>
@@ -798,7 +810,7 @@
          data-contact-url="https://contato.librecode.coop/"
          aria-label="Contact sales team for a quote">
         <div class="bubble bubble-text">
-            <p>How about an exclusive quote to sign up for LibreSign?</p>
+            <p>Need help deploying LibreSign? Ask for a quote for optional professional services.</p>
         </div>
         <div class="image-wrapper">
             <div class="image">

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
+        <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CRL (Certificate Revocation List) Implementation in LibreSign</title>
 
     <!-- Primary Meta Tags -->
     <link rel="canonical" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/posts/crl-certificate-revocation-list-implementation-in-libresign">
-    <meta name="description" content="Learn how the Certificate Revocation List (CRL) implementation in LibreSign enhances digital signature security and ensures compliance with international best practices.">
+    <meta name="description" content="Learn how LibreSign uses certificate revocation lists (CRLs) as one input to certificate validation alongside trust-chain and signing-time evidence.">
         <meta name="keywords" content="LibreSign, electronic signature, digital signature, open source, self-hosted, Nextcloud, document signing, e-sign, privacy, data sovereignty">
     <meta name="author" content="LibreSign / LibreCode">
 
@@ -26,7 +26,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://LibreSign.github.io/site-preview/pr-preview/pr-419/posts/crl-certificate-revocation-list-implementation-in-libresign">
     <meta property="og:title" content="CRL (Certificate Revocation List) Implementation in LibreSign">
-    <meta property="og:description" content="Learn how the Certificate Revocation List (CRL) implementation in LibreSign enhances digital signature security and ensures compliance with international best practices.">
+    <meta property="og:description" content="Learn how LibreSign uses certificate revocation lists (CRLs) as one input to certificate validation alongside trust-chain and signing-time evidence.">
     <meta property="og:image" content="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/logo/logo-libresign-large.png">
     <meta property="og:site_name" content="LibreSign">
     <meta property="og:locale" content="en">
@@ -35,7 +35,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://LibreSign.github.io/site-preview/pr-preview/pr-419/posts/crl-certificate-revocation-list-implementation-in-libresign">
     <meta name="twitter:title" content="CRL (Certificate Revocation List) Implementation in LibreSign">
-    <meta name="twitter:description" content="Learn how the Certificate Revocation List (CRL) implementation in LibreSign enhances digital signature security and ensures compliance with international best practices.">
+    <meta name="twitter:description" content="Learn how LibreSign uses certificate revocation lists (CRLs) as one input to certificate validation alongside trust-chain and signing-time evidence.">
     <meta name="twitter:image" content="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/logo/logo-libresign-large.png">
     <meta name="twitter:site" content="@libresign">
 
@@ -48,7 +48,7 @@
     <link rel="apple-touch-icon" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/favicon.png">
 
     <!-- ===== All CSS files ===== -->
-        <link rel="stylesheet" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/ud-styles-CJ5TipCE.css">
+        <link rel="stylesheet" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/ud-styles-UxhqtrtX.css">
     
     <!-- ====== All Javascript Files ====== -->
     <script>
@@ -68,7 +68,8 @@
       window.baseUrl = "https://LibreSign.github.io/site-preview/pr-preview/pr-419/";
     </script>
 
-    <script type="module" src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/main-5oD38LOi.js"></script>
+    <script type="module" src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/main-OamVToNl.js"></script>
+    <script type="module" src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/build/assets/header-fragment-CHEuQro2.js"></script>
     
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -269,6 +270,16 @@
                   All Features →
                 </a>
               </li>
+              <li>
+                <a class="dropdown-item ud-nav-submenu-link" href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/posts/libresign-api-guide">
+                  API Integration Guide
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item ud-nav-submenu-link" href="https://docs.libresign.coop/" target="_blank" rel="noopener noreferrer">
+                  Official Documentation
+                </a>
+              </li>
             </ul>
           </li>
           <li class="nav-item">
@@ -333,7 +344,7 @@
               <a class="ud-nav-submenu-link ud-submenu-link"
                  href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/nb-NO/posts/crl-certificate-revocation-list-implementation-in-libresign"
                  lang="nb-NO"
-                 aria-label="Switch to Norwegian Bokmål (Norway)">
+                 aria-label="Switch to norsk bokmål (Norge)">
                 <img src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/icon/languages/nb-NO.svg" alt="" aria-hidden="true">
                 <span>nb-NO</span>
               </a>
@@ -423,7 +434,7 @@
                                                                     <img src="https://www.gravatar.com/avatar/35d3d1e49e1939461e2670a4d1fac6a3?size=40"
                         alt="Vitor Mattos">
                                             <span>
-                                                By <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team/vitor-mattos"> Vitor Mattos</a>
+                                                By Vitor Mattos
                       </span>
                     </div>
 
@@ -446,7 +457,7 @@
 
 <h4>What is a CRL?</h4>
 
-<p>The digital certificates used to sign documents are issued by a <strong>Certificate Authority (CA)</strong>. This authority is responsible for maintaining a list containing the <strong>serial numbers of all revoked certificates</strong>, including the certificate of the certificate authority itself.</p>
+<p>Digital certificates used to sign documents are issued by a <strong>Certificate Authority (CA)</strong>. A CA can publish a signed list of the <strong>serial numbers of certificates it has revoked</strong>. The revocation of an intermediate CA certificate is handled by its issuing authority.</p>
 
 <p>When a CA supports CRL, the issued certificate includes a <strong>public URL</strong> pointing to the revocation list. This URL allows systems and validators to check, at any time, whether a specific certificate has been revoked.</p>
 
@@ -465,7 +476,7 @@
 
 <h4>How does CRL-based validation work?</h4>
 
-<p>When a document is signed using a certificate that has an associated CRL, this information is embedded in the signature data.</p>
+<p>A certificate may reference the CRL distribution point, but that reference does <strong>not</strong> mean the revocation list is embedded in the signed PDF.</p>
 
 <p>When validating the document with a CRL-compatible system, the following process takes place:</p>
 
@@ -475,7 +486,7 @@
 <li>The revocation date is compared with the signature date</li>
 </ol>
 
-<p>If the certificate was revoked <strong>before the signing date</strong>, the document is considered <strong>invalid</strong>, as it was signed using a certificate that was no longer trustworthy at that time. If the revocation occurred after the signing date, the signature remains valid.</p>
+<p>Revocation <strong>before signing</strong> may invalidate a signature. If the certificate is revoked after signing, the result still depends on trustworthy evidence of the signing time, chain validation, and the applicable validation policy; comparing two dates alone is not sufficient.</p>
 
 <h4>What has changed in LibreSign?</h4>
 
@@ -502,7 +513,7 @@
 
 <ul>
 <li>Manage the certificate revocation list</li>
-<li>Revoke any certificate when necessary</li>
+<li>Revoke certificates issued by a certificate authority they manage, when necessary</li>
 </ul></li>
 </ul>
 
@@ -512,12 +523,12 @@
 
 <ul>
 <li>Raises the level of <strong>cryptographic security</strong></li>
-<li>Ensures greater <strong>legal reliability</strong></li>
+<li>Supports stronger <strong>certificate validity checks</strong> when revocation information is available</li>
 <li>Aligns with <strong>international best practices</strong> for digital signature validation</li>
-<li>Prevents the misuse of compromised certificates</li>
+<li>Helps detect certificates that have been revoked after compromise</li>
 </ul>
 
-<p>This is another step in LibreSign's commitment to <strong>security, transparency, and technical compliance</strong>. Security is not an optional feature — it is a design principle in LibreSign.</p>
+<p>This is another step in LibreSign's commitment to <strong>security, transparency, and technical compliance</strong>. Security is not an optional feature: it is a design principle in LibreSign.</p>
               </div>
             </div>
           </div>
@@ -529,12 +540,10 @@
                   <ul class="ud-articles-list">
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         <li>
                         <div class="ud-article-image">
-                                                                                <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team/vitor-mattos">
-                              <img
-                                  src="https://www.gravatar.com/avatar/35d3d1e49e1939461e2670a4d1fac6a3?size=40"
+                                                                                  <img
+                                  src="https://www.gravatar.com/avatar/35d3d1e49e1939461e2670a4d1fac6a3?size=80"
                                   alt="Vitor Mattos"
                                 >
-                            </a>
                                                   </div>
                         <div class="ud-article-content">
                           <h5 class="ud-article-title">
@@ -542,17 +551,15 @@
                               Envelopes - Batch document signing in LibreSign
                             </a>
                           </h5>
-                          <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team/vitor-mattos"> Vitor Mattos </a>
+                          <span>Vitor Mattos</span>
                         </div>
                       </li>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     <li>
                         <div class="ud-article-image">
-                                                                                <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team/vitor-mattos">
-                              <img
-                                  src="https://www.gravatar.com/avatar/35d3d1e49e1939461e2670a4d1fac6a3?size=40"
+                                                                                  <img
+                                  src="https://www.gravatar.com/avatar/35d3d1e49e1939461e2670a4d1fac6a3?size=80"
                                   alt="Vitor Mattos"
                                 >
-                            </a>
                                                   </div>
                         <div class="ud-article-content">
                           <h5 class="ud-article-title">
@@ -560,17 +567,15 @@
                               DocMDP (Document Modification Detection and Prevention) in LibreSign
                             </a>
                           </h5>
-                          <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team/vitor-mattos"> Vitor Mattos </a>
+                          <span>Vitor Mattos</span>
                         </div>
                       </li>
                                                                                                                                   <li>
                         <div class="ud-article-image">
-                                                                                <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team/vitor-mattos">
-                              <img
-                                  src="https://www.gravatar.com/avatar/35d3d1e49e1939461e2670a4d1fac6a3?size=40"
+                                                                                  <img
+                                  src="https://www.gravatar.com/avatar/35d3d1e49e1939461e2670a4d1fac6a3?size=80"
                                   alt="Vitor Mattos"
                                 >
-                            </a>
                                                   </div>
                         <div class="ud-article-content">
                           <h5 class="ud-article-title">
@@ -578,17 +583,15 @@
                               Signature Order - Sequential or Parallel Signing in LibreSign
                             </a>
                           </h5>
-                          <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team/vitor-mattos"> Vitor Mattos </a>
+                          <span>Vitor Mattos</span>
                         </div>
                       </li>
                                                                                                                                                                                                                                                                           <li>
                         <div class="ud-article-image">
-                                                                                <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team/libresign">
-                              <img
+                                                                                  <img
                                 src="https://LibreSign.github.io/site-preview/pr-preview/pr-419/assets/images/logo/Avatar-LibreSign.png"
                                 alt="LibreSign"
                               >
-                            </a>
                                                   </div>
                         <div class="ud-article-content">
                           <h5 class="ud-article-title">
@@ -596,7 +599,7 @@
                               How to create a Digital Signature
                             </a>
                           </h5>
-                          <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team/libresign"> LibreSign </a>
+                          <span>LibreSign</span>
                         </div>
                       </li>
                                                                                                           </ul>
@@ -741,13 +744,13 @@
                                     <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/success-stories">Success Stories</a>
                                 </li>
                                 <li>
-                                    <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/team">Team</a>
-                                </li>
-                                <li>
                                     <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/cooperatives">Cooperatives</a>
                                 </li>
                                 <li>
                                     <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/privacy-policy">Privacy Policy</a>
+                                </li>
+                                <li>
+                                    <a href="https://LibreSign.github.io/site-preview/pr-preview/pr-419/brand">Brand and pronunciation</a>
                                 </li>
                             </ul>
                         </nav>
@@ -792,7 +795,7 @@
          data-contact-url="https://contato.librecode.coop/"
          aria-label="Contact sales team for a quote">
         <div class="bubble bubble-text">
-            <p>How about an exclusive quote to sign up for LibreSign?</p>
+            <p>Need help deploying LibreSign? Ask for a quote for optional professional services.</p>
         </div>
         <div class="image-wrapper">
             <div class="image">
