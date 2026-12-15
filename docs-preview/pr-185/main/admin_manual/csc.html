@@ -280,8 +280,9 @@ a currently valid X.509 certificate with an <strong>RSA public key of at least
 server chooses the profile, as for the usual LibreSign signature; the signer
 does not choose a format.</p>
 <p>The external signature does not yet add visible signature stamps, the
-signature timestamp (TSA) or DocMDP certification. For that reason, signers
-with a visible signature element or a required device location are not
+signature timestamp (TSA) or DocMDP certification, and it cannot publish
+envelopes. For that reason, signers with a visible signature element or a
+required device location, and envelopes or documents inside one, are not
 offered external signing, and the server refuses it for them.</p>
 <p>These constraints are the <em>implemented laboratory subset</em>, not a statement
 of full CSC conformance, trust-chain validation, long-term validation,
@@ -329,8 +330,8 @@ integration enabled state, exact operator pin and empty synthetic secret
 set. An enabled CSC integration that cannot be offered leaves the warning
 <code class="docutils literal notranslate"><span class="pre">CSC</span> <span class="pre">integration</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">offered</span> <span class="pre">to</span> <span class="pre">signers</span></code> with its reason in the
 Nextcloud log. The signer must be signed in with the account bound to the
-request and sign with a click, without a visible signature element or a
-required device location. Traditional LibreSign methods remain available.</p></li>
+request and sign with a click, without a visible signature element, a
+required device location or an envelope. Traditional LibreSign methods remain available.</p></li>
 <li><p><strong>No eligible certificate:</strong> check expiry, RSA key size, signing key
 usage, fingerprint pin and laboratory discovery response. Do not
 loosen the certificate checks simply to make the credential appear.</p></li>
