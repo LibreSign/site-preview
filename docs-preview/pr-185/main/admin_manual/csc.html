@@ -6,25 +6,25 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSC external signing (experimental) &mdash; LibreSign Documentation 16.0.0-dev.3 documentation</title>
+  <title>CSC external signing (experimental) &mdash; LibreSign Documentation 16.0.0-dev.4 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/version-switcher.css?v=2caec843" />
-      <link rel="stylesheet" type="text/css" href="_static/ecosystem-nav.css?v=2d662436" />
-      <link rel="stylesheet" type="text/css" href="_static/ecosystem-footer.css?v=a963003a" />
+      <link rel="stylesheet" type="text/css" href="_static/version-switcher.css?v=bb1f6ca7" />
+      <link rel="stylesheet" type="text/css" href="_static/ecosystem-nav.css?v=0719bc92" />
+      <link rel="stylesheet" type="text/css" href="_static/ecosystem-footer.css?v=f8080a99" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=fac63cce"></script>
+      <script src="_static/documentation_options.js?v=12e57d7e"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=f281be69"></script>
-      <script src="_static/version-switcher.js?v=9500aa06"></script>
+      <script src="_static/version-switcher.js?v=668d227e"></script>
       <script src="_static/ecosystem-nav.js?v=d00f03b9"></script>
       <script src="_static/scroll-navigation.js?v=96b42595"></script>
       <script src="_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
@@ -212,9 +212,11 @@ supported by the configured remote transport.</p></li>
 Review changes to these global security settings with the Nextcloud
 operator; do not weaken them for CSC.</p></li>
 <li><p>Obtain the synthetic certificate fingerprint from the controlled test
-laboratory by a separate trusted channel. It must be lowercase hexadecimal
-SHA-256 (64 characters), not a subject name or an identifier entered by
-the signer.</p></li>
+laboratory by a separate trusted channel. It is the SHA-256 of the
+certificate as 64 hexadecimal digits; the format printed by
+<code class="docutils literal notranslate"><span class="pre">openssl</span> <span class="pre">x509</span> <span class="pre">-noout</span> <span class="pre">-fingerprint</span> <span class="pre">-sha256</span></code> (uppercase, separated by
+colons) is also accepted. It is never a subject name or an identifier
+entered by the signer.</p></li>
 </ul>
 <p>The internal loopback HTTP CSC fixture is intended for automated tests
 only. It is not an operator-configurable replacement for the HTTPS endpoint
@@ -235,7 +237,7 @@ traditional LibreSign signature methods.</p>
 certificate pin in the Nextcloud system configuration:</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="x">// Example entries in Nextcloud config/config.php; replace both values.</span>
 <span class="x">'libresign_csc_synthetic_lab_url' =&gt; 'https://csc-lab.example.org/csc',</span>
-<span class="x">'libresign_csc_synthetic_lab_certificate_sha256' =&gt; 'replace-with-64-lowercase-hex-digits',</span>
+<span class="x">'libresign_csc_synthetic_lab_certificate_sha256' =&gt; 'replace-with-the-64-hex-digit-sha256',</span>
 </pre></div>
 </div>
 <p>The examples above are <strong>placeholders</strong>, not usable credentials or a
@@ -257,12 +259,11 @@ preserve it, enter a replacement to rotate it, or explicitly clear an
 optional secret. An instance with any configured secret is <strong>not eligible
 for synthetic personal signing</strong>.</p>
 <p>Editing, enabling, disabling, and deleting instances use revision checks.
-An HTTP 409 conflict can mean that another administrator changed the
-instance, or that a signing session is still unresolved. In particular,
-an uncertain private-key submission must retain the pinned integration
-configuration for reconciliation. Do not delete or rotate an instance to
-“clear” an uncertain signing result. Re-read the current instance and
-investigate the unresolved session before another administrative operation.</p>
+An HTTP 409 conflict means that another administrator changed the instance;
+re-read it and apply the change again. An unresolved signing session does
+not block the instance: it blocks only its own signature request. Deleting
+or rotating an instance does not “clear” an uncertain signing result; use
+the reconciliation command described below.</p>
 <p>A deleted instance is tombstoned for audit; its endpoint configuration and
 encrypted secrets are erased. Deleting an integration is not a way to
 cancel an operation already submitted to a remote provider.</p>
@@ -275,7 +276,13 @@ a currently valid X.509 certificate with an <strong>RSA public key of at least
 2,048 bits</strong>, compatible key usage, <strong>SHA-256</strong>, and
 <strong>RSA PKCS#1 v1.5</strong> signing. The tested PDF output profiles are
 <strong>PDF Basic</strong> (<code class="docutils literal notranslate"><span class="pre">pdf-basic</span></code>) and <strong>PAdES Baseline B-B</strong>
-(<code class="docutils literal notranslate"><span class="pre">pades-baseline-b</span></code>), subject to source PDF/DocMDP restrictions.</p>
+(<code class="docutils literal notranslate"><span class="pre">pades-baseline-b</span></code>), subject to source PDF/DocMDP restrictions. The
+server chooses the profile, as for the usual LibreSign signature; the signer
+does not choose a format.</p>
+<p>The external signature does not yet add visible signature stamps, the
+signature timestamp (TSA) or DocMDP certification. For that reason, signers
+with a visible signature element or a required device location are not
+offered external signing, and the server refuses it for them.</p>
 <p>These constraints are the <em>implemented laboratory subset</em>, not a statement
 of full CSC conformance, trust-chain validation, long-term validation,
 PAdES B-T/B-LT/B-LTA support, or provider-specific authorization.</p>
@@ -298,13 +305,32 @@ check the exact source revision and earlier signatures/DocMDP restrictions,
 and publish the result to the original request at most once before showing
 success. An uncertain result requires operator/provider reconciliation,
 not a “retry” of the private-key operation.</p>
+<p>Inspect and resolve sessions with <code class="docutils literal notranslate"><span class="pre">occ</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>List<span class="w"> </span>unresolved<span class="w"> </span>submissions<span class="w"> </span>and<span class="w"> </span>closed<span class="w"> </span>ones<span class="w"> </span>still<span class="w"> </span>holding<span class="w"> </span>their<span class="w"> </span>signer
+<span class="go">./occ libresign:external-signing:reconcile</span>
+<span class="gp"># </span>Inspect<span class="w"> </span>one<span class="w"> </span>session<span class="w"> </span>and<span class="w"> </span>print<span class="w"> </span>its<span class="w"> </span>current<span class="w"> </span>revision
+<span class="go">./occ libresign:external-signing:reconcile &lt;session-id&gt;</span>
+<span class="gp"># </span>Close<span class="w"> </span>it<span class="w"> </span>at<span class="w"> </span>that<span class="w"> </span>revision<span class="p">;</span><span class="w"> </span>the<span class="w"> </span>signature<span class="w"> </span>is<span class="w"> </span>never<span class="w"> </span>submitted<span class="w"> </span>again
+<span class="go">./occ libresign:external-signing:reconcile &lt;session-id&gt; --abandon=&lt;revision&gt;</span>
+<span class="gp"># </span>Let<span class="w"> </span>the<span class="w"> </span>signer<span class="w"> </span>of<span class="w"> </span>a<span class="w"> </span>closed<span class="w"> </span>submission<span class="w"> </span>start<span class="w"> </span>a<span class="w"> </span>new<span class="w"> </span>external<span class="w"> </span>signature
+<span class="go">./occ libresign:external-signing:reconcile &lt;session-id&gt; --release-signer=&lt;revision&gt;</span>
+</pre></div>
+</div>
+<p>Confirm with the provider that nothing was signed before releasing the
+signer. Expired preparations and sessions of deleted requests are cleaned up
+by a background job.</p>
 </section>
 <section id="troubleshooting-and-validation">
 <h2>Troubleshooting and validation<a class="headerlink" href="#troubleshooting-and-validation" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><strong>No CSC option:</strong> check the global feature gate, driver availability,
+<li><p><strong>No CSC option:</strong> check the global feature gate, the external signing
+policy of the person who sent the request, driver availability,
 integration enabled state, exact operator pin and empty synthetic secret
-set. Traditional LibreSign methods should remain available.</p></li>
+set. An enabled CSC integration that cannot be offered leaves the warning
+<code class="docutils literal notranslate"><span class="pre">CSC</span> <span class="pre">integration</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">offered</span> <span class="pre">to</span> <span class="pre">signers</span></code> with its reason in the
+Nextcloud log. The signer must be signed in with the account bound to the
+request and sign with a click, without a visible signature element or a
+required device location. Traditional LibreSign methods remain available.</p></li>
 <li><p><strong>No eligible certificate:</strong> check expiry, RSA key size, signing key
 usage, fingerprint pin and laboratory discovery response. Do not
 loosen the certificate checks simply to make the credential appear.</p></li>
