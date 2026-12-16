@@ -62,6 +62,7 @@
 <li class="toctree-l1"><a class="reference internal" href="functionality.html">Functionality</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">External signing with a signing service (experimental)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#when-this-option-is-available">When this option is available</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#confirm-your-identity-with-a-code">Confirm your identity with a code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#choose-the-service-and-the-certificate">Choose the service and the certificate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#sign-and-follow-the-progress">Sign and follow the progress</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#if-the-result-could-not-be-confirmed">If the result could not be confirmed</a></li>
@@ -185,16 +186,36 @@ document</strong>, only when all of the following are true:</p>
 least one signing service the server can use;</p></li>
 <li><p>the policy that allows external signing applies to the person who sent
 the request;</p></li>
-<li><p>you are signed in with the Nextcloud account bound to the request, and
-the request lets you sign with a click;</p></li>
+<li><p>either you are signed in with the Nextcloud account bound to the request
+and the request lets you sign with a click, or you confirm your identity
+with a code (sent by email or by a message to your phone), which includes
+guests without a Nextcloud account;</p></li>
 <li><p>the request does not place a visible signature in the PDF, does not
 require your device location and is not part of an envelope.</p></li>
 </ul>
-<p>Signers who confirm their identity with a code (for example an emailed
-code, or a guest without a Nextcloud account) cannot use a signing service
-yet. Requests that use a signature password keep the usual LibreSign
-signature, because the signature password unlocks a certificate stored in
-LibreSign, not one held by a signing service.</p>
+<p>Requests that use a signature password keep the usual LibreSign signature,
+because the signature password unlocks a certificate stored in LibreSign,
+not one held by a signing service.</p>
+</section>
+<section id="confirm-your-identity-with-a-code">
+<h2>Confirm your identity with a code<a class="headerlink" href="#confirm-your-identity-with-a-code" title="Link to this heading"></a></h2>
+<p>If you confirm your identity with a code, LibreSign asks for it after you
+select <strong>Use a certificate from a signing service</strong> and before it contacts
+the signing service:</p>
+<ol class="arabic simple">
+<li><p>Select <strong>Confirm your identity</strong>.</p></li>
+<li><p>Request the code, as in the usual LibreSign signature, and type the code
+you received. Select <strong>Validate code</strong>.</p></li>
+<li><p>LibreSign then lists the signing services and certificates you may use.</p></li>
+</ol>
+<p>The code only confirms to LibreSign that you are the signer. It does not
+authorize the signing service to sign for you, and it is never placed in the
+page address.</p>
+<p>If LibreSign shows <strong>This code is not valid. Confirm your identity again.</strong>,
+the code was mistyped or a newer code replaced it. Select <strong>Confirm your
+identity</strong> and type the latest code you received; <strong>Request new code</strong> sends
+a new one and makes the previous code invalid. Several wrong codes in a row
+make the server wait longer before it accepts another attempt.</p>
 </section>
 <section id="choose-the-service-and-the-certificate">
 <h2>Choose the service and the certificate<a class="headerlink" href="#choose-the-service-and-the-certificate" title="Link to this heading"></a></h2>
@@ -238,6 +259,11 @@ never signs. Leaving the page, reloading it or losing the connection does
 not cancel or repeat the signature: when you come back, LibreSign shows the
 same signature. Once the document was sent to the signing service, the usual
 LibreSign signature stays unavailable until that signature is resolved.</p>
+<p>If you confirm your identity with a code, LibreSign does not keep it after
+you leave or reload the page. When you come back to a signature that is
+still in progress, LibreSign shows <strong>You have a signature in progress at a
+signing service. Confirm your identity to check its status.</strong> Confirm your
+identity again, with the same code or a new one, to see the signature.</p>
 </section>
 <section id="if-the-result-could-not-be-confirmed">
 <h2>If the result could not be confirmed<a class="headerlink" href="#if-the-result-could-not-be-confirmed" title="Link to this heading"></a></h2>
