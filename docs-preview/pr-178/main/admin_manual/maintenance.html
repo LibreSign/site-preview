@@ -6,25 +6,25 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maintenance &mdash; LibreSign Documentation 16.0.0-dev.3 documentation</title>
+  <title>Maintenance &mdash; LibreSign Documentation 16.0.0-dev.4 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/version-switcher.css?v=2caec843" />
-      <link rel="stylesheet" type="text/css" href="_static/ecosystem-nav.css?v=2d662436" />
-      <link rel="stylesheet" type="text/css" href="_static/ecosystem-footer.css?v=a963003a" />
+      <link rel="stylesheet" type="text/css" href="_static/version-switcher.css?v=bb1f6ca7" />
+      <link rel="stylesheet" type="text/css" href="_static/ecosystem-nav.css?v=0719bc92" />
+      <link rel="stylesheet" type="text/css" href="_static/ecosystem-footer.css?v=f8080a99" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=fac63cce"></script>
+      <script src="_static/documentation_options.js?v=12e57d7e"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=f281be69"></script>
-      <script src="_static/version-switcher.js?v=9500aa06"></script>
+      <script src="_static/version-switcher.js?v=668d227e"></script>
       <script src="_static/ecosystem-nav.js?v=d00f03b9"></script>
       <script src="_static/scroll-navigation.js?v=96b42595"></script>
       <script src="_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
@@ -60,7 +60,20 @@
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Maintenance</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Maintenance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#recover-identification-documents-of-external-signers">Recover identification documents of external signers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-the-command-checks">What the command checks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#before-you-start">Before you start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dry-run">Dry-run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#recovery">Recovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verification">Verification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-original-files-are-not-removed">The original files are not removed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#errors-and-retry">Errors and retry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="security.html">Security</a></li>
 </ul>
 
@@ -160,6 +173,120 @@
              
   <section id="maintenance">
 <h1>Maintenance<a class="headerlink" href="#maintenance" title="Link to this heading"></a></h1>
+<section id="recover-identification-documents-of-external-signers">
+<h2>Recover identification documents of external signers<a class="headerlink" href="#recover-identification-documents-of-external-signers" title="Link to this heading"></a></h2>
+<p>Before LibreSign included the fix from
+<a class="reference external" href="https://github.com/LibreSign/libresign/pull/8368">#8368</a>, identification
+documents uploaded by signers without a Nextcloud account were written to the
+<code class="docutils literal notranslate"><span class="pre">unauthenticated</span></code> folder of the LibreSign app data, while their LibreSign
+record pointed to the storage of the owner of the document being signed.
+Those documents cannot be opened in Documents Validation, even after
+upgrading.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">libresign:id-docs:recover</span></code> command finds these documents and copies
+them to the storage of their owner.</p>
+<section id="what-the-command-checks">
+<h3>What the command checks<a class="headerlink" href="#what-the-command-checks" title="Link to this heading"></a></h3>
+<p>Only identification documents uploaded by external signers are checked. Each
+one is reported with one of these statuses:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">affected</span></code></dt><dd><p>The document is in the <code class="docutils literal notranslate"><span class="pre">unauthenticated</span></code> app data folder, its owner and
+sign request are consistent, and it can be recovered.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">already_correct</span></code></dt><dd><p>The owner can already read the document. Nothing is changed. Documents
+recovered by an earlier run are reported like this.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ambiguous</span></code></dt><dd><p>The records do not prove who the owner is, or recovering would touch other
+data: the owner differs from the owner of the signed document, the file is
+referenced by more than one LibreSign record, or the document already has a
+signed copy. Nothing is changed.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unrecoverable</span></code></dt><dd><p>A required piece is missing: the LibreSign file record, the owner account,
+the sign request, the signed document or the stored file itself. Nothing is
+changed.</p>
+</dd>
+</dl>
+<p>The output lists LibreSign record IDs and Nextcloud node IDs only. It does not
+show file names, document contents or signer data.</p>
+</section>
+<section id="before-you-start">
+<h3>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Back up the database and the Nextcloud data directory.</p></li>
+<li><p>Make sure the owner accounts have enough quota for the copies.</p></li>
+<li><p>Run the command as the web server user, like any other <code class="docutils literal notranslate"><span class="pre">occ</span></code> command.</p></li>
+</ul>
+</section>
+<section id="dry-run">
+<h3>Dry-run<a class="headerlink" href="#dry-run" title="Link to this heading"></a></h3>
+<p>By default the command does not change anything. Run it first to see what it
+would do:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>-E<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>php<span class="w"> </span>occ<span class="w"> </span>libresign:id-docs:recover
+</pre></div>
+</div>
+</section>
+<section id="recovery">
+<h3>Recovery<a class="headerlink" href="#recovery" title="Link to this heading"></a></h3>
+<p>When the report looks right, run it again with <code class="docutils literal notranslate"><span class="pre">--execute</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>-E<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>php<span class="w"> </span>occ<span class="w"> </span>libresign:id-docs:recover<span class="w"> </span>--execute
+</pre></div>
+</div>
+<p>For each <code class="docutils literal notranslate"><span class="pre">affected</span></code> document, the command:</p>
+<ol class="arabic simple">
+<li><p>creates a new folder named after the date and <code class="docutils literal notranslate"><span class="pre">recovered-id-doc-&lt;file</span> <span class="pre">id&gt;</span></code>
+inside the LibreSign folder of the owner, and stops if that folder is not
+in the owner’s files;</p></li>
+<li><p>copies the file into it;</p></li>
+<li><p>compares the SHA-256 hash of the copy with the original and checks that the
+owner can read the copy;</p></li>
+<li><p>updates the LibreSign record to the copy, inside a database transaction and
+only if the record did not change in the meantime.</p></li>
+</ol>
+<p>The LibreSign file ID, UUID, identification document record and sign request
+are kept. Documents recovered successfully are reported as <code class="docutils literal notranslate"><span class="pre">recovered</span></code> and
+the table shows the new node ID.</p>
+</section>
+<section id="verification">
+<h3>Verification<a class="headerlink" href="#verification" title="Link to this heading"></a></h3>
+<p>Open Documents Validation as an approver and open or download a recovered
+document. Running the command again reports recovered documents as
+<code class="docutils literal notranslate"><span class="pre">already_correct</span></code>.</p>
+</section>
+<section id="the-original-files-are-not-removed">
+<h3>The original files are not removed<a class="headerlink" href="#the-original-files-are-not-removed" title="Link to this heading"></a></h3>
+<p>The originals stay in the <code class="docutils literal notranslate"><span class="pre">unauthenticated</span></code> app data folder. Remove them
+yourself after you have verified the recovered documents and your backup.</p>
+</section>
+<section id="errors-and-retry">
+<h3>Errors and retry<a class="headerlink" href="#errors-and-retry" title="Link to this heading"></a></h3>
+<p>If a recovery step fails, the document is reported as <code class="docutils literal notranslate"><span class="pre">failed</span></code> and the
+command exits with a non-zero status. The command removes the folder it
+created for the copy and leaves the LibreSign record unchanged, so the
+document is reported as <code class="docutils literal notranslate"><span class="pre">affected</span></code> again on the next run. Details are
+written to the Nextcloud log.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">failed</span></code> document with the reason <code class="docutils literal notranslate"><span class="pre">owner</span> <span class="pre">storage</span> <span class="pre">not</span> <span class="pre">available</span></code> belongs
+to an owner whose Nextcloud files were never initialized, for example an
+account that never logged in. The command does not write the copy anywhere
+else. Ask the owner to log in once, then run the command again.</p>
+<p>If the folder could not be removed, its node ID is shown in the <em>New node</em>
+column. Delete it before running the command again, or a second copy will be
+created.</p>
+<p>If the command is interrupted, for example by a server restart, a
+<code class="docutils literal notranslate"><span class="pre">recovered-id-doc-&lt;file</span> <span class="pre">id&gt;</span></code> folder may stay behind without being referenced
+by LibreSign. Run the dry-run again: a document still reported as <code class="docutils literal notranslate"><span class="pre">affected</span></code>
+was not switched to its copy, and that folder can be deleted.</p>
+</section>
+<section id="limitations">
+<h3>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Documents with a signed copy are not recovered.</p></li>
+<li><p>Deleted records are not rebuilt from file names. Documents whose records
+were deleted, for example to ask the signer to upload them again, are not
+found.</p></li>
+<li><p>Identification documents uploaded by users with an account were not
+affected by the original bug and are not checked.</p></li>
+</ul>
+</section>
+</section>
 </section>
 
 

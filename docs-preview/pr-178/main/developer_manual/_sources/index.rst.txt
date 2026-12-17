@@ -1,3 +1,6 @@
+.. SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
+.. SPDX-License-Identifier: CC-BY-3.0
+
 .. _dev-index:
 
 Developer manual
@@ -18,6 +21,8 @@ Start here
   runtime.
 - :doc:`development-workflow` — follow work from an issue to a reviewed pull
   request.
+- :doc:`dependency-updates` — maintain vendored Composer libraries and the
+  3rdparty submodule across repositories.
 - :doc:`community-governance` — review the proposed community roles and
   promotion policy.
 - :doc:`getting-started/tests` — choose and run the appropriate validation.
@@ -52,6 +57,7 @@ For professional services or partnerships,
    error-handling
    getting-started/index
    development-workflow
+   dependency-updates
    community-governance
    api/index
    integration/index
