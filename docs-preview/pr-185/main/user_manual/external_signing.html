@@ -63,6 +63,7 @@
 <li class="toctree-l1"><a class="reference internal" href="functionality.html">Functionality</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">External signing with a signing service (experimental)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#when-this-option-is-available">When this option is available</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#define-your-visible-signature">Define your visible signature</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#confirm-your-identity-with-a-code">Confirm your identity with a code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#choose-the-service-and-the-certificate">Choose the service and the certificate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#sign-and-follow-the-progress">Sign and follow the progress</a></li>
@@ -195,8 +196,8 @@ you (see <a class="reference internal" href="#ask-a-signer-to-use-a-signing-serv
 and the request lets you sign with a click, or you confirm your identity
 with a code (sent by email or by a message to your phone), which includes
 guests without a Nextcloud account;</p></li>
-<li><p>the request does not place a visible signature in the PDF, does not
-require your device location and is not part of an envelope.</p></li>
+<li><p>the request places at most one visible signature for you in the PDF, does
+not require your device location and is not part of an envelope.</p></li>
 </ul>
 <p>If the person who sent the request required a certificate from a signing
 service, the signing screen does not offer the usual LibreSign signature and
@@ -210,6 +211,34 @@ service.</strong></p>
 <p>Requests that use a signature password keep the usual LibreSign signature,
 because the signature password unlocks a certificate stored in LibreSign,
 not one held by a signing service.</p>
+</section>
+<section id="define-your-visible-signature">
+<h2>Define your visible signature<a class="headerlink" href="#define-your-visible-signature" title="Link to this heading"></a></h2>
+<p>If the document has a place for your visible signature, LibreSign may ask you
+to define it before anything else. Select <strong>Define your signature.</strong> and
+draw, type or upload it. The signed PDF shows it as the usual LibreSign
+signature does. You can edit it until you select <strong>Continue to sign</strong>.</p>
+<p>The date shown in the visible signature is the moment the document was
+prepared, which can be a few minutes before you sign. The option <strong>Save my
+signature for future documents</strong> is not available when you use a signing
+service.</p>
+<p>If the place or the drawing changes after the document was prepared,
+LibreSign does not use the old one: it ends that attempt, and nothing is
+signed. Select <strong>Start another attempt</strong>. These messages also mean that
+nothing was signed:</p>
+<ul class="simple">
+<li><p><strong>Your signature image could not be read. Edit your signature and try
+again. Nothing was signed.</strong></p></li>
+<li><p><strong>The place of your visible signature in this document has changed. Reload
+the page and try again. Nothing was signed.</strong></p></li>
+<li><p><strong>This document and your signature image are too large together. Use a
+simpler signature image or ask the sender for a smaller PDF. Nothing was
+signed.</strong></p></li>
+<li><p><strong>The visible signature cannot show some characters of your name. Contact
+the person who sent the document. Nothing was signed.</strong></p></li>
+<li><p><strong>The visible signature could not be created. Contact the person who sent
+the document. Nothing was signed.</strong></p></li>
+</ul>
 </section>
 <section id="confirm-your-identity-with-a-code">
 <h2>Confirm your identity with a code<a class="headerlink" href="#confirm-your-identity-with-a-code" title="Link to this heading"></a></h2>
@@ -326,10 +355,12 @@ LibreSign signature and a signing service. Only one signature is needed.</p></li
 save <strong>This signer cannot be asked to sign with a certificate from an
 external signing service.</strong> when the signer cannot use a signing service: the
 experimental features or the policy are off, the document is part of an
-envelope, or the signer must share the device location. A signer who must use
-a signing service cannot get a visible signature in the PDF either; placing
-one is refused with <strong>A signer who must sign with a certificate from an
-external signing service cannot have a visible signature.</strong></p>
+envelope, the signer must share the device location, or the signer has more
+than one visible signature in the PDF. A signer who must use a signing
+service can have one visible signature; placing a second one is refused with
+<strong>A signer who must sign with a certificate from an external signing service
+can have only one visible signature.</strong> A signer who may choose the method and
+has more than one can only use the usual LibreSign signature.</p>
 <p>If the experimental features or the policy are switched off later, the choice
 you saved stays and you can still edit the signer’s other details. A signer
 who must use a signing service then sees that none is available; change the
