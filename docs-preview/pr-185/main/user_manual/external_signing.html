@@ -248,7 +248,19 @@ No password, token or private key is shown or asked for.</p></li>
 chosen certificate. Nothing is signed yet.</p></li>
 </ol>
 <p>The signature format is chosen by the server, as in the usual LibreSign
-signature.</p>
+signature. The signature carries the name in your certificate and, when it is
+known, your email address: the one in the certificate, or else the one of
+your account or of your invitation.</p>
+<p>If your organization requires a certified date and time in signed documents,
+LibreSign checks this before it asks for your signature. In these cases
+nothing was signed:</p>
+<ul class="simple">
+<li><p><strong>The date and time service required for this document is not available.
+Try again later. Nothing was signed.</strong> If it does not go away, tell the
+person who sent the document.</p></li>
+<li><p><strong>This document cannot receive the required date and time stamp. Ask the
+sender for another PDF. Nothing was signed.</strong></p></li>
+</ul>
 </section>
 <section id="sign-and-follow-the-progress">
 <h2>Sign and follow the progress<a class="headerlink" href="#sign-and-follow-the-progress" title="Link to this heading"></a></h2>
@@ -261,6 +273,10 @@ document. Check the status later; do not start another signature.</p></li>
 <li><p><strong>Waiting for your approval</strong> or <strong>Waiting for an action at your signing
 service</strong>: finish the step the service asks for, then check the status.
 The laboratory never asks for one.</p></li>
+<li><p><strong>Finish signing</strong> button with <strong>Your signature was received, but the date
+and time service is not responding. Try again in a few minutes. You do not
+need to sign again.</strong>: your signature is kept. Select <strong>Finish signing</strong>
+later; the signing service is not asked to sign again.</p></li>
 <li><p><strong>Document signed successfully</strong>: the signed PDF was saved to the request
 and LibreSign opens its validation page.</p></li>
 <li><p><strong>Signature was not approved</strong> or <strong>Your signing session expired</strong>:

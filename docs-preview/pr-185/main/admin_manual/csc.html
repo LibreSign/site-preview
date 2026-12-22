@@ -280,9 +280,21 @@ a currently valid X.509 certificate with an <strong>RSA public key of at least
 (<code class="docutils literal notranslate"><span class="pre">pades-baseline-b</span></code>), subject to source PDF/DocMDP restrictions. The
 server chooses the profile, as for the usual LibreSign signature; the signer
 does not choose a format.</p>
-<p>The external signature does not yet add visible signature stamps, the
-signature timestamp (TSA) or DocMDP certification, and it cannot publish
-envelopes. For that reason, signers with a visible signature element or a
+<p>The external signature follows the profile of the usual LibreSign signature:</p>
+<ul class="simple">
+<li><p><strong>Certificate chain:</strong> the chain returned by the provider is embedded.</p></li>
+<li><p><strong>Signer name and email:</strong> the name comes from the certificate. The email
+comes from the certificate, from the signer’s account or from the
+invitation, in this order. The account that is logged in is only used when
+it is the invited signer.</p></li>
+<li><p><strong>DocMDP:</strong> the first signature certifies the document with the level of
+the request. Later signatures never certify.</p></li>
+<li><p><strong>Timestamp (TSA):</strong> when a timestamp authority is configured, a document
+timestamp is added after the signature, and the document is not published
+without it. The server must be able to run the <code class="docutils literal notranslate"><span class="pre">openssl</span></code> program.</p></li>
+</ul>
+<p>The external signature does not yet add visible signature stamps or the
+footer, and it cannot publish envelopes. For that reason, signers with a visible signature element or a
 required device location, and envelopes or documents inside one, are not
 offered external signing, and the server refuses it for them.</p>
 <p>These constraints are the <em>implemented laboratory subset</em>, not a statement
@@ -336,6 +348,16 @@ required device location or an envelope. Traditional LibreSign methods remain av
 <li><p><strong>No eligible certificate:</strong> check expiry, RSA key size, signing key
 usage, fingerprint pin and laboratory discovery response. Do not
 loosen the certificate checks simply to make the credential appear.</p></li>
+<li><p><strong>Timestamp service not available:</strong> the Nextcloud log has the reason. If
+the warning says that nothing was sent to the signing service, check the
+timestamp URL and that PHP can run <code class="docutils literal notranslate"><span class="pre">openssl</span></code>. If the signature was
+already received, it is kept: fix the service and ask the signer to select
+<strong>Finish signing</strong>. If you turn the timestamp off meanwhile, the document
+is published without one.</p></li>
+<li><p><strong>Document that cannot be timestamped:</strong> the structure of the PDF or of its
+earlier signatures does not allow it. Ask for another PDF. If the timestamp
+was turned on after the provider had signed, the attempt ends and the
+signer may start again.</p></li>
 <li><p><strong>HTTP 409 on administration:</strong> refresh the instance revision and
 check for unresolved sessions; do not force deletion.</p></li>
 <li><p><strong>Pending or uncertain:</strong> inspect the server-side session state and
