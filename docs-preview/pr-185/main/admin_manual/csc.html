@@ -297,9 +297,14 @@ same stamp, background and drawing as the usual signature, following the
 signature stamp policy. The date in the stamp is the moment of the
 preparation. The address and browser of the signer are recorded at the
 same moment, when the policy allows collecting them.</p></li>
+<li><p><strong>Footer:</strong> the first signature adds the same footer as the usual signature,
+following the footer policy. A document that already has a signature is not
+changed. If the policy or the signers of the request change before the
+signature is requested, the signer prepares the document again. Without
+Java or PDFtk, the document is signed without the footer and the Nextcloud
+log has a warning.</p></li>
 </ul>
-<p>The external signature does not yet add the footer, and it cannot publish
-envelopes. Signers with more than one visible signature element or a
+<p>The external signature cannot publish envelopes. Signers with more than one visible signature element or a
 required device location, and envelopes or documents inside one, are not
 offered external signing, and the server refuses it for them.</p>
 <p>These constraints are the <em>implemented laboratory subset</em>, not a statement
@@ -358,6 +363,13 @@ loosen the certificate checks simply to make the credential appear.</p></li>
 reason, for example a stamp template that is no longer supported, or
 <code class="docutils literal notranslate"><span class="pre">hb-shape</span></code> and <code class="docutils literal notranslate"><span class="pre">fribidi</span></code> missing on the server, which names in scripts
 such as Arabic need. Nothing was sent to the signing service.</p></li>
+<li><p><strong>Footer could not be created:</strong> the Nextcloud log has the reason, for
+example a footer template that is no longer supported. Nothing was sent to
+the signing service.</p></li>
+<li><p><strong>Document too large:</strong> external signing accepts PDF files up to 4 MiB,
+before and after the footer is added. Adding the footer can make some PDF
+files much larger, mainly those with compressed object streams. In that
+case, the Nextcloud log has both sizes.</p></li>
 <li><p><strong>Timestamp service not available:</strong> the Nextcloud log has the reason. If
 the warning says that nothing was sent to the signing service, check the
 timestamp URL and that PHP can run <code class="docutils literal notranslate"><span class="pre">openssl</span></code>. If the signature was
